@@ -20,11 +20,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}.fab button{box-shadow:0 2px 8px #0004;padding:13px 18px}.fab .k{background:var(--acc);color:#fff}
 .tot{font-size:1.2rem;font-weight:700}.mut{color:var(--mut);font-size:.85rem}.act{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.act button{flex:1 1 40%}
 .it{border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
-#sheet{background:#fff;color:#000;font:12px/1.4 Arial,Helvetica,sans-serif;padding:16px;border:1px solid var(--line);border-radius:4px;overflow-x:auto;color-scheme:light}
-#sheet table{width:100%;border-collapse:collapse}#sheet th,#sheet td{border:1px solid #000;padding:4px 6px;text-align:left}#sheet .r{text-align:right}
-#sheet .kop{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:8px}#sheet .kop img{display:block;margin:0 auto 4px;max-height:56px;max-width:150px}
-#sheet .m td{border:0;padding:1px 4px}#sheet .sig{display:flex;justify-content:space-around;text-align:center;margin-top:14px}#sheet .sig div{min-height:80px}
 @media print{body{background:#fff}#app>*:not(#sheet){display:none!important}#app{padding:0;max-width:none}#sheet{border:0;padding:0}@page{margin:12mm}}
+#sheet{background:#fff;color:#202020;font:12px/1.45 Arial,Helvetica,sans-serif;padding:18px;border:1px solid var(--line);border-radius:4px;overflow-x:auto;color-scheme:light}
+#sheet table{width:100%;border-collapse:collapse}#sheet .r{text-align:right}
+#sheet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#sheet .hd img{max-height:54px;max-width:150px}
+#sheet .ttl{text-align:right}#sheet .ttl h2{margin:0;font-size:26px;letter-spacing:1px;color:#e01818}#sheet .ttl div{font-size:11px;color:#555;margin-top:2px}
+#sheet .co{margin:8px 0 0;font-size:10.5px;color:#555;line-height:1.4}#sheet .co b{color:#202020;font-size:13px}
+#sheet .rl{height:4px;background:linear-gradient(90deg,#e01818 30%,#202020 30%);margin:10px 0 12px}
+#sheet .g2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}#sheet .g2>div{flex:1 1 200px;min-width:0}
+#sheet .bx{border:1px solid #ddd;border-left:4px solid #e01818;padding:8px 10px;background:#fafafa;margin-bottom:10px}#sheet .g2 .bx{margin-bottom:0}
+#sheet .bx h4{margin:0 0 4px;font-size:10px;color:#e01818;letter-spacing:.5px}
+#sheet .kv{display:flex;gap:6px;padding:1px 0}#sheet .kv span{width:92px;flex:none;color:#666}#sheet .kv div{flex:1;min-width:0;font-weight:600;word-wrap:break-word}
+#sheet .t{margin-bottom:10px}#sheet .t th{background:#202020;color:#fff;padding:6px;font-size:10.5px;text-align:left}#sheet .t th.r{text-align:right}
+#sheet .t td{padding:6px;border-bottom:1px solid #ddd}#sheet .t tr:nth-child(even) td{background:#fafafa}
+#sheet .t .sm td{background:#fff;border-bottom:0;padding:8px 6px;font-size:14px;font-weight:700}#sheet .t .sm td.r:last-child{color:#e01818}
+#sheet .tbl{margin:0 0 10px;padding:8px 10px;background:#f1f1f1;border-left:4px solid #202020}
+#sheet .nt{font-size:10px;color:#555;margin:6px 0}
+#sheet .sig{display:flex;justify-content:space-around;text-align:center;margin-top:12px}#sheet .sig div{width:40%}#sheet .sig i{display:block;height:64px}#sheet .sig u{display:block;border-top:1px solid #202020;padding-top:3px;text-decoration:none;font-size:10px;color:#555}
+#sheet .ft{margin-top:14px;padding-top:6px;border-top:1px solid #ddd;text-align:center;font-size:9.5px;color:#777}
 .tabs{display:none}
 .top{display:flex;align-items:center;gap:10px;background:#fff;margin:-14px -14px 14px;padding:8px 14px;border-bottom:3px solid var(--pri)}.top img{height:36px}.top span{font-weight:700;color:#202020;font-size:.9rem}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#202020;display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}.nav button{flex:1;background:none;color:#cfcfcf;border-radius:0;padding:14px 4px 12px;border-top:3px solid transparent;font-size:.82rem}.nav button.on{color:#fff;border-top-color:#e01818;font-weight:700}
@@ -81,19 +94,20 @@ ${i?`<h2>Rincian pekerjaan</h2>${cur.items.map((t,n)=>`<div class="card"><label>
 app.oninput=e=>{const t=e.target;if(t.dataset.k)cur[t.dataset.k]=t.value;else if(t.dataset.f){cur.items[t.dataset.i][t.dataset.f]=t.value;const r=$('#r'+t.dataset.i);if(r){const x=cur.items[t.dataset.i];r.textContent=rp((+x.qty||0)*(+x.price||0))}}else return;if($('#tot')){$('#tot').textContent=rp(total(cur));$('#tb').textContent=terb(total(cur))}};
 app.onchange=e=>{if(e.target.dataset.k=='status')cur.status=e.target.value};
 function sd(){if(!cur.customer.trim()){alert('Isi nama customer dulu.');return}const n=cur._new;delete cur._new;if(n){const k=cur.type=='inv'?'nInv':'nKui';if(cur.type=='inv'||!cur.invId)if(cur.no.startsWith((cur.type=='inv'?'INV':'KTNS')+pad(S[k])+'/'))S[k]++;D.push(cur)}else D=D.map(d=>d.id==cur.id?cur:d);save();go('view',cur.id)}
-function sheet(d){const kop=`<div class="kop">${S.logo?`<img src="${S.logo}">`:''}<b style="font-size:15px">${esc(S.name)}</b><br>${esc(S.addr)}<br>${esc(S.contact)}<br>${esc(S.tag).replace(/\n/g,'<br>')}</div>`;
-const sig=`<div class="sig"><div>${esc(S.cashier)},<br><br><br><br>(................)</div><div>${esc(S.admin)}<br><br><br><br>(................)</div></div>`;
-if(d.type=='inv'){const it=d.items.map((t,n)=>`<tr><td>${n+1}</td><td>${esc(t.name)}</td><td class="r">${esc(t.qty)||'-'}</td><td>${esc(t.unit)||'-'}</td><td class="r">${+t.price?rp(t.price):'-'}</td><td class="r">${esc(t.tabung)||'-'}</td><td class="r">${rp((+t.qty||0)*(+t.price||0))}</td></tr>`).join('');
-return`<div id="sheet">${kop}<h2 style="text-align:center;margin:6px 0">INVOICE</h2><table class="m"><tr><td>Nomor Invoice</td><td>: ${esc(d.no)}</td><td>Tanggal</td><td>: ${dmy(d.date)}</td></tr><tr><td>Nomor PO</td><td>: ${esc(d.po)}</td><td>Jatuh Tempo</td><td>: ${dmy(d.due)}</td></tr><tr><td>Admin</td><td>: ${esc(d.admin)}</td><td></td><td></td></tr></table>
-<table class="m" style="margin:6px 0"><tr><td>Customer</td><td>: <b>${esc(d.customer)}</b></td></tr><tr><td>Alamat</td><td>: ${esc(d.alamat)}</td></tr><tr><td>HP</td><td>: ${esc(d.hp)}</td></tr><tr><td>Email</td><td>: ${esc(d.email)}</td></tr></table>
-<b>RINCIAN PEKERJAAN</b><table><tr><th>NO</th><th>NAMA PEKERJAAN</th><th>JUMLAH</th><th>VOLUME</th><th>HARGA SATUAN</th><th>TABUNG</th><th>HARGA TOTAL</th></tr>${it}
-<tr><td>${d.items.length+1}</td><td>JASA KIRIM</td><td colspan="4"></td><td class="r">${+d.ship?rp(d.ship):'-'}</td></tr><tr><td>${d.items.length+2}</td><td>PPN/PPh</td><td colspan="4"></td><td class="r">${+d.tax?rp(d.tax):'-'}</td></tr><tr><th colspan="6" class="r">TOTAL</th><th class="r">${rp(total(d))}</th></tr></table>
-<p><b>Terbilang:</b> ${terb(total(d))}</p><b>INFORMASI PEMBAYARAN</b><br>Transfer ke rekening:<br>Bank: ${esc(S.bank)}<br>Nomor: ${esc(S.rek)||'…………'}<br>Atas Nama: ${esc(S.an)}<br><i>${esc(S.payNote)}</i>${sig}</div>`}
-return`<div id="sheet">${kop}<h2 style="text-align:center;margin:6px 0">KUITANSI</h2><table class="m"><tr><td>Nomor</td><td>: ${esc(d.no)}</td><td>Tanggal</td><td>: ${dmy(d.date)}</td></tr><tr><td>Nomor Invoice</td><td>: ${esc(d.invNo)}</td><td>Nomor PO</td><td>: ${esc(d.po)}</td></tr><tr><td>Admin</td><td>: ${esc(d.admin)}</td><td></td><td></td></tr></table>
-<table style="margin:6px 0"><tr><th>NO</th><th>NAMA PEMBAYARAN</th><th>NOMOR INVOICE</th><th>JUMLAH</th><th>KETERANGAN</th></tr><tr><td>1</td><td>${esc(d.payName)}</td><td>${esc(d.invNo)}</td><td class="r">${rp(d.amount)},-</td><td>${esc(d.ket)}</td></tr></table>
-<table><tr><th>Bank</th><th>No. Cek/Giro/Card/TF</th><th>Tgl.</th><th>Jumlah</th></tr><tr><td>${esc(d.bank)}</td><td>${esc(d.ref)||'………'}</td><td>${dmy(d.payDate)}</td><td class="r">${rp(d.amount)},-</td></tr></table>
-<table class="m" style="margin-top:6px"><tr><td>Telah terima pembayaran dari</td><td>: <b>${esc(d.customer)}</b></td></tr><tr><td>Terbilang</td><td>: <b>#${terb(d.amount)}#</b></td></tr><tr><td>Uang sejumlah</td><td>: <b>${rp(d.amount)},-</b></td></tr><tr><td>Untuk pembayaran</td><td>: ${esc(d.payName)}</td></tr></table>
-<p style="font-size:11px"><b>PERHATIAN:</b><br>${esc(S.att).replace(/\n/g,'<br>')}</p>${sig}</div>`}
+function sheet(d){const kv=(l,v)=>`<div class="kv"><span>${l}</span><div>${v}</div></div>`,e=x=>esc(x)||'-';
+const hd=(t,no)=>`<div class="hd">${S.logo?`<img src="${S.logo}">`:'<span></span>'}<div class="ttl"><h2>${t}</h2><div>${esc(no)}</div></div></div><div class="co"><b>${esc(S.name)}</b><br>${esc(S.addr)}<br>${esc(S.contact)}</div><div class="rl"></div>`;
+const sig=`<div class="sig"><div>${esc(S.cashier)},<i></i><u>&nbsp;</u></div><div>${esc(S.admin)}<i></i><u>&nbsp;</u></div></div><div class="ft">${esc(S.tag).replace(/\n/g,'<br>')}</div>`;
+if(d.type=='inv'){const it=d.items.map((t,n)=>`<tr><td>${n+1}</td><td>${esc(t.name)}</td><td class="r">${e(t.qty)}</td><td>${e(t.unit)}</td><td class="r">${+t.price?rp(t.price):'-'}</td><td class="r">${e(t.tabung)}</td><td class="r">${rp((+t.qty||0)*(+t.price||0))}</td></tr>`).join('');
+return`<div id="sheet">${hd('INVOICE',d.no)}<div class="g2"><div class="bx"><h4>INFORMASI DOKUMEN</h4>${kv('Tanggal',dmy(d.date))}${kv('Jatuh tempo',dmy(d.due))}${kv('Nomor PO',e(d.po))}${kv('Admin',e(d.admin))}</div><div class="bx"><h4>CUSTOMER</h4>${kv('Nama',e(d.customer))}${kv('Alamat',e(d.alamat))}${kv('HP',e(d.hp))}${kv('Email',e(d.email))}</div></div>
+<table class="t"><tr><th>No</th><th>Nama pekerjaan</th><th class="r">Jumlah</th><th>Volume</th><th class="r">Harga satuan</th><th class="r">Tabung</th><th class="r">Harga total</th></tr>${it}
+<tr><td>${d.items.length+1}</td><td>Jasa kirim</td><td colspan="4"></td><td class="r">${+d.ship?rp(d.ship):'-'}</td></tr><tr><td>${d.items.length+2}</td><td>PPN/PPh</td><td colspan="4"></td><td class="r">${+d.tax?rp(d.tax):'-'}</td></tr><tr class="sm"><td colspan="6" class="r">TOTAL</td><td class="r">${rp(total(d))}</td></tr></table>
+<div class="tbl"><b>Terbilang:</b> <i>${terb(total(d))}</i></div>
+<div class="bx"><h4>INFORMASI PEMBAYARAN</h4>${kv('Bank',e(S.bank))}${kv('Nomor',esc(S.rek)||'…………')}${kv('Atas nama',e(S.an))}<div class="nt"><i>${esc(S.payNote)}</i></div></div>${sig}</div>`}
+return`<div id="sheet">${hd('KUITANSI',d.no)}<div class="g2"><div class="bx"><h4>INFORMASI DOKUMEN</h4>${kv('Tanggal',dmy(d.date))}${kv('Nomor invoice',e(d.invNo))}${kv('Nomor PO',e(d.po))}${kv('Admin',e(d.admin))}</div><div class="bx"><h4>DITERIMA DARI</h4>${kv('Nama',e(d.customer))}${kv('Untuk',e(d.payName))}</div></div>
+<table class="t"><tr><th>No</th><th>Nama pembayaran</th><th>Nomor invoice</th><th class="r">Jumlah</th><th>Keterangan</th></tr><tr><td>1</td><td>${esc(d.payName)}</td><td>${esc(d.invNo)}</td><td class="r">${rp(d.amount)},-</td><td><b>${esc(d.ket)}</b></td></tr></table>
+<table class="t"><tr><th>Bank</th><th>No. cek/giro/card/TF</th><th>Tanggal</th><th class="r">Jumlah</th></tr><tr><td>${esc(d.bank)}</td><td>${esc(d.ref)||'………'}</td><td>${dmy(d.payDate)}</td><td class="r">${rp(d.amount)},-</td></tr></table>
+<div class="bx"><h4>BUKTI PENERIMAAN</h4>${kv('Uang sejumlah','<span style="width:auto;color:#e01818;font-size:16px">'+rp(d.amount)+',-</span>')}${kv('Terbilang','#'+terb(d.amount)+'#')}</div>
+<div class="nt"><b>PERHATIAN:</b><br>${esc(S.att).replace(/\n/g,'<br>')}</div>${sig}</div>`}
 function view(){const d=D.find(x=>x.id==pid);if(!d){V='list';return list()}const i=d.type=='inv';
 return`<div class="bar"><button class="g" onclick="go('list')">Kembali</button><span class="chip ${stat(d)[0]}">${stat(d)[1]}</span></div>${sheet(d)}
 <div class="act"><button id="bp" onclick="pdf('${d.id}')">Simpan PDF</button><button onclick="wa('${d.id}')">Kirim WhatsApp</button>
