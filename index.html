@@ -4,7 +4,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141414;--fg:#f2f2f2;--card:#1f1f1f;--line:#363636;--mut:#a3a3a3;--pri:#ff5a5a;--on:#1a0000;--acc:#3a3a3a;--warn:#fbbf24;--ok:#69db7c;--bad:#ff8787}}
 :root[data-theme=dark]{--bg:#141414;--fg:#f2f2f2;--card:#1f1f1f;--line:#363636;--mut:#a3a3a3;--pri:#ff5a5a;--on:#1a0000;--acc:#3a3a3a;--warn:#fbbf24;--ok:#69db7c;--bad:#ff8787}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:640px;margin:0 auto;padding:14px 14px 150px}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 175px}
 h1{font-size:1.3rem;margin:0}h2{font-size:1.05rem;margin:18px 0 8px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
@@ -56,11 +56,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @keyframes gout{0%{transform:translateY(0) scale(1,1);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}100%{transform:translateY(-58px) scale(.2,.06);clip-path:polygon(34% 0,66% 0,56% 100%,44% 100%);opacity:.9}}
 @keyframes gin{0%{transform:translateY(-58px) scale(.2,.06);clip-path:polygon(34% 0,66% 0,56% 100%,44% 100%);opacity:.9}100%{transform:translateY(0) scale(1,1);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}}
 @keyframes fadeo{to{background:transparent}}
-.rmp{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:19;background:#e01818;color:#fff;border-radius:99px;padding:12px 20px;font-weight:700;display:flex;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 6px 18px #e0181866}.rmp .n{background:#fff;color:#e01818;border-radius:99px;min-width:22px;padding:0 6px;font-size:.8rem;text-align:center}
+.rmp{position:fixed;left:50%;bottom:calc(128px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:19;background:#e01818;color:#fff;border-radius:99px;padding:12px 20px;font-weight:700;display:flex;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 6px 18px #e0181866}.rmp .n{background:#fff;color:#e01818;border-radius:99px;min-width:22px;padding:0 6px;font-size:.8rem;text-align:center}
 .rmp.pop{animation:pop .45s ease-out}@keyframes pop{0%{transform:translateX(-50%) scale(.2);opacity:0}60%{transform:translateX(-50%) scale(1.12);opacity:1}100%{transform:translateX(-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.rmc.in,.rmc.out,.rmp.pop{animation-duration:.01s}}
 .rmi{display:flex;gap:10px;align-items:center}.cd{background:#202020;color:#fff;border-radius:12px;padding:8px 10px;font-weight:700;font-size:.85rem;text-align:center;min-width:64px}.cd.u{background:#e01818}
 .ver{text-align:center;color:var(--mut);font-size:.75rem;margin:18px 0 0}.about li{margin:3px 0}
+#gnav{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0 auto;width:min(440px,calc(100% - 20px));height:76px;z-index:5}
+.gn__shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 14px #0004)}.gn__shape path{fill:#202020;stroke:#ffffff14;stroke-width:1}
+.gn__bubble{position:absolute;left:-29px;top:-31px;width:58px;height:58px;border-radius:50%;background:#e01818;box-shadow:0 10px 22px -10px #e01818aa;will-change:transform}
+.gn__label{position:absolute;left:0;top:47px;width:90px;margin-left:-45px;font-size:11.5px;font-weight:600;letter-spacing:.02em;text-align:center;color:#fff;pointer-events:none}
+.gt{position:absolute;top:0;display:grid;place-items:center;width:64px;height:76px;margin-left:-32px;padding:0;border:0;background:transparent;color:#8e8e8e;box-shadow:none;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-weight:400}
+.gt svg{width:26px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .3s}.gt.is-on{color:#fff}.gt:active{transform:none}.gt:focus-visible svg{outline:2px solid #fff;outline-offset:6px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media print{#gnav{display:none!important}}
+.rmc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px #0007;max-width:520px}
+.rmt{display:flex;align-items:center;gap:9px;padding:11px 14px;background:var(--bg);border-bottom:1px solid var(--line);position:relative}
+.tl{width:16px;height:16px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 .5px #0004;flex:none}.tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840;opacity:.4;display:inline-block}
+.rmt .tt{position:absolute;left:0;right:0;text-align:center;font-size:.88rem;pointer-events:none}
+.rms{padding:12px 16px 2px;color:var(--mut);font-size:.82rem}.rmb{padding:8px 12px 2px}
+.rmi{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px}
+.rmp{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:7px 12px 7px 7px;gap:10px;box-shadow:0 12px 30px #0005}
+.rmp .ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(#ff4a4a,#d01212);display:grid;place-items:center;color:#fff}.rmp .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rmp .n{background:#e01818;color:#fff}
+.rmp.pop{animation:pop .28s ease-out}@keyframes pop{0%{transform:translateX(-50%) scale(.82);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
 .tabs{display:none}
 .tabs2{display:flex;gap:6px}.tabs2 button{flex:1;background:var(--card);color:var(--fg);border:1.5px solid var(--line);box-shadow:none}.tabs2 button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
 .top{display:flex;align-items:center;gap:10px;background:#fff;margin:-14px -14px 14px;padding:8px 14px;border-bottom:3px solid var(--pri)}.top img{height:36px}.top span{font-weight:700;color:#202020;font-size:.9rem}
@@ -81,7 +99,7 @@ button:active{transform:scale(.96);box-shadow:none}
 button.g,button.d{box-shadow:none;border:1.5px solid var(--line);background:var(--card)}button.g{color:var(--fg)}
 .act button{border-radius:14px}
 .nav{border-radius:20px 20px 0 0;box-shadow:0 -4px 18px #0003}.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:none;border-radius:0;font-weight:500;background:none}.nav button.on{font-weight:700}.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-</style></head><body><div id="app"></div>
+</style></head><body><div id="app"></div><nav class="gn" id="gnav" aria-label="Menu"><svg class="gn__shape" aria-hidden="true"><path id="gpath"/></svg><span class="gn__bubble" id="gbub" aria-hidden="true"></span><span class="gn__label" id="glab" aria-hidden="true"></span><button class="gt" type="button" data-k="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sr">Beranda</span></button><button class="gt" type="button" data-k="inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span class="sr">Invoice</span></button><button class="gt" type="button" data-k="kui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="sr">Kuitansi</span></button><button class="gt" type="button" data-k="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="sr">Laporan</span></button><button class="gt" type="button" data-k="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="sr">Pengaturan</span></button></nav><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
@@ -138,12 +156,25 @@ let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(e){}
 if(dl)await dl.save({filename:fn,data:blob});else XLSX.writeFile(wb,fn)}catch(e){if(!e||e.code!='declined')alert('Gagal membuat file Excel. Coba lagi.')}b.disabled=false;b.textContent='Simpan Excel'}
 function waRep(){const r=repData(),t=`*LAPORAN ${r.l.toUpperCase()}*\n${S.name}\nInvoice: ${r.iv.length} (${rp(r.tot)})\nLunas: ${rp(r.lun)}\nBelum lunas: ${rp(r.bel)}\nKuitansi diterima: ${rp(r.dit)}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t))}
 function tnr(){return D.filter(d=>d.type=='inv'&&d.status!='lunas'&&d.tenor).sort((a,b)=>a.tenor.localeCompare(b.tenor))}
-let RM=null,RMA=false,RMB=false,RMNEW=false;
+let RM=null,RMA=false,RMB=false,RMNEW=false,RMSNAP=null,RMKEY='',RMTGT=null;
 function remUI(){const T=tnr();if(!T.length){RM=null;return''}if(!RM)RM='min';
-if(RM=='open')return`<div class="rmo" onclick="if(event.target==this)minRem()"><div class="rmc"><div class="rmh"><b>PENGINGAT !!!! TENOR</b><small>${T.length} invoice bertenor belum lunas</small></div><div class="rmb">${T.map(d=>{const k=Math.round((new Date(d.tenor)-new Date(today()))/864e5);return`<div class="rmi" onclick="remOpen('${d.id}')"><div style="flex:1;min-width:0"><b>${esc(d.no)} &middot; ${esc(d.customer)}</b><span>${rp(total(d))} &middot; tenor ${dmy(d.tenor)}</span><div class="w">${k>0?'Tenor '+k+' hari lagi, siapkan pelunasan':k==0?'Jatuh tempo hari ini, segera lunasi!':'Lewat '+(-k)+' hari dari tenor, segera lunasi!'}</div></div><div class="cd${k<=3?' u':''}">${k>0?'H-'+k:k==0?'HARI INI':'+'+(-k)}</div></div>`}).join('')}</div><div class="rmf"><button class="g" style="width:100%" onclick="minRem()">Minimalkan</button></div></div></div>`;
-const h=`<button class="rmp${RMA?' pop':''}" onclick="RM='open';RMNEW=true;render()">Pengingat !!!! tenor<span class="n">${T.length}</span></button>`;RMA=false;return h}
-function minRem(){if(RMB)return;RMB=true;const c=$('.rmc');if(!c){RM='min';RMA=true;RMB=false;render();return}genie(c,true,()=>{RM='min';RMA=true;RMB=false;render()})}
-function genie(c,toPill,cb){const o=c.parentNode,r=c.getBoundingClientRect(),W=r.width,H=r.height,nv=document.querySelector('.nav'),nt=nv?nv.getBoundingClientRect().top:innerHeight-84,pw=220,ph=46,dy=nt-14-r.bottom,dx=innerWidth/2-(r.left+W/2),T0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:650,ES=t=>t*t*(3-2*t);
+RMKEY=today()+'|'+T.map(d=>d.id+d.tenor+total(d)+d.customer).join('|');
+if(RM=='open')return`<div class="rmo" onclick="if(event.target==this)minRem()"><div class="rmc" role="dialog" aria-label="Pengingat tenor"><div class="rmt"><button class="tl r" aria-label="Minimalkan" onclick="minRem()"></button><button class="tl y" aria-label="Minimalkan" onclick="minRem()"></button><span class="tl g"></span><b class="tt">Pengingat Tenor</b></div><div class="rms">${T.length} invoice bertenor belum lunas</div><div class="rmb">${T.map(d=>{const k=Math.round((new Date(d.tenor)-new Date(today()))/864e5);return`<div class="rmi" onclick="remOpen('${d.id}')"><div style="flex:1;min-width:0"><b>${esc(d.no)} &middot; ${esc(d.customer)}</b><span>${rp(total(d))} &middot; tenor ${dmy(d.tenor)}</span><div class="w">${k>0?'Tenor '+k+' hari lagi, siapkan pelunasan':k==0?'Jatuh tempo hari ini, segera lunasi!':'Lewat '+(-k)+' hari dari tenor, segera lunasi!'}</div></div><div class="cd${k<=3?' u':''}">${k>0?'H-'+k:k==0?'HARI INI':'+'+(-k)}</div></div>`}).join('')}</div><div class="rmf"><button class="g" style="width:100%" onclick="minRem()">Minimalkan</button></div></div></div>`;
+const h=`<button class="rmp${RMA?' pop':''}" onclick="RM='open';RMNEW=true;render()"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span><span>Pengingat !!!! tenor</span><span class="n">${T.length}</span></button>`;RMA=false;return h}
+function pillGeo(){const el=document.querySelector('.rmp');if(el){const r=el.getBoundingClientRect();RMTGT={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}if(RMTGT)return RMTGT;const nv=$('#gnav'),nt=nv?nv.getBoundingClientRect().top:innerHeight-86;return{x:innerWidth/2,y:nt-42-23,w:230,h:46}}
+async function snapCard(){const c=$('.rmc');if(!c||!window.html2canvas)return;try{const cv=await html2canvas(c,{scale:Math.min(devicePixelRatio||1,2.5),backgroundColor:null,logging:false});if($('.rmc'))RMSNAP={cv,key:RMKEY}}catch(e){RMSNAP=null}}
+function minRem(){if(RMB)return;RMB=true;const c=$('.rmc'),fin=()=>{RM='min';RMA=true;RMB=false;render()};if(!c){fin();return}if(RMSNAP&&RMSNAP.key==RMKEY&&window.html2canvas)genieC(RMSNAP,c,true,fin);else genie(c,true,fin)}
+function genieC(sn,c,toPill,done){const tg=pillGeo(),rc=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2.5),cv=document.createElement('canvas'),o=c.parentNode,S=sn.cv,N=Math.max(40,Math.min(140,Math.round(rc.height/2))),sh=S.height/N,L=.55,D=matchMedia('(prefers-reduced-motion: reduce)').matches?1:820,T0=performance.now(),cx=rc.left+rc.width/2;
+cv.width=innerWidth*k;cv.height=innerHeight*k;cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:40;pointer-events:none';document.body.appendChild(cv);const x=cv.getContext('2d');
+const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,SM=t=>t*t*(3-2*t),ys=[];
+const draw=p=>{x.clearRect(0,0,cv.width,cv.height);x.globalAlpha=1-SM(Math.max(0,(p-.9)/.1));
+for(let i=0;i<=N;i++){const v=i/N,y0=rc.top+v*rc.height,pi=Math.max(0,Math.min(1,p*(1+L)-(1-v)*L)),e=SM(pi);ys[i]={y:y0+(tg.y-y0)*e,w:rc.width+(tg.w-rc.width)*e,cx:cx+(tg.x-cx)*Math.pow(e,1.7)}}
+for(let i=0;i<N;i++){const a=ys[i],b=ys[i+1];x.drawImage(S,0,i*sh,S.width,sh+.6,(a.cx-a.w/2)*k,a.y*k,a.w*k,Math.max(1,b.y-a.y)*k+1)}
+o.style.background=`rgba(0,0,0,${.667*(1-p)})`};
+draw(toPill?0:1);c.style.visibility='hidden';
+const run=now=>{const t=Math.min(1,(now-T0)/D),p=toPill?E(t):1-E(t);draw(p);if(t<1)requestAnimationFrame(run);else{cv.remove();if(!toPill){c.style.visibility='';o.style.background=''}if(done)done()}};
+requestAnimationFrame(run)}
+function genie(c,toPill,cb){const o=c.parentNode,r=c.getBoundingClientRect(),W=r.width,H=r.height,nv=document.querySelector('#gnav'),nt=nv?nv.getBoundingClientRect().top:innerHeight-86,pw=220,ph=46,dy=nt-42-r.bottom,dx=innerWidth/2-(r.left+W/2),T0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:650,ES=t=>t*t*(3-2*t);
 c.style.transformOrigin='50% 100%';
 const hw=(y,w)=>50*(1-.5*w*Math.pow(y,1.4)),ap=p=>{const sx=1-p*(1-pw/W),sy=1-p*(1-ph/H),w=Math.sin(Math.PI*p),a=[],b=[];
 for(let i=0;i<=20;i++){const y=i/20;a.push((50+hw(y,w)).toFixed(2)+'% '+(y*100).toFixed(2)+'%');b.unshift((50-hw(y,w)).toFixed(2)+'% '+(y*100).toFixed(2)+'%')}
@@ -164,7 +195,7 @@ function settle(id){const d=D.find(x=>x.id==id),v=$('#pd').value;if(!v){alert('I
 function setTenor(id){const d=D.find(x=>x.id==id),v=$('#tn').value;if(!v){alert('Isi tanggal tenor.');return}d.tenor=v;d.status='belum';delete d.paidDate;save();M=null;RM='open';RMNEW=true;render()}
 const IC={rep:'<path d="M5 20V10M12 20V4M19 20v-7"/>',all:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',inv:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',kui:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',conf:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const nv=(k,l)=>`<button class="${(V=='conf'?'conf':V=='rep'?'rep':tab)==k?'on':''}" onclick="${k=='conf'||k=='rep'?"go('"+k+"')":"tab='"+k+"';go('list')"}"><svg viewBox="0 0 24 24">${IC[k]}</svg>${l}</button>`;
-function render(){app.innerHTML=`<div class="top"><img src="${S.logo||''}" alt="${esc(S.name)}"${S.logo?'':' hidden'}><span>${S.logo?'':esc(S.name)}</span></div>`+({list,form,view,conf,rep})[V]()+`<div class="ver">${APP.name} &middot; ${APP.sub} &middot; Ver ${APP.ver}</div><nav class="nav">${nv('all','Beranda')}${nv('inv','Invoice')}${nv('kui','Kuitansi')}${nv('rep','Laporan')}${nv('conf','Pengaturan')}</nav>`+(M?modal():'')+remUI();if(RMNEW&&RM=='open'){RMNEW=false;const c=$('.rmc');if(c)genie(c,false)}}
+function render(){app.innerHTML=`<div class="top"><img src="${S.logo||''}" alt="${esc(S.name)}"${S.logo?'':' hidden'}><span>${S.logo?'':esc(S.name)}</span></div>`+({list,form,view,conf,rep})[V]()+`<div class="ver">${APP.name} &middot; ${APP.sub} &middot; Ver ${APP.ver}</div>`+(M?modal():'')+remUI();if(RMNEW&&RM=='open'){RMNEW=false;const c=$('.rmc');if(c){const af=()=>setTimeout(snapCard,80);if(RMSNAP&&RMSNAP.key==RMKEY&&window.html2canvas)genieC(RMSNAP,c,false,af);else genie(c,false,af)}}if(RM=='min')pillGeo();syncNav()}
 function head(){if(tab!='all')return`<h1 style="margin-bottom:10px">${tab=='inv'?'Invoice':'Kuitansi'}</h1><button style="width:100%;margin-bottom:12px" onclick="go('form','${tab}')">+ ${tab=='inv'?'Invoice':'Kuitansi'} baru</button>`;
 const un=D.filter(d=>d.type=='inv'&&stat(d)[0]!='lunas'),lt=un.filter(d=>stat(d)[0]=='telat'),mo=today().slice(0,7);
 const dz=D.filter(d=>d.type=='inv'&&d.status!='lunas'&&(d.tenor||d.due)&&(d.tenor||d.due)<=today()).sort((a,b)=>(a.tenor||a.due).localeCompare(b.tenor||b.due));
@@ -237,6 +268,29 @@ function bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new
 function rs(el){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.D||!j.S)throw 0;if(confirm('Ganti semua data dengan cadangan ini?')){S=j.S;D=j.D;save();go('list')}}catch(e){alert('File cadangan tidak valid.')}};if(el.files[0])r.readAsText(el.files[0])}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(V=='conf')render()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const GN=(()=>{const bar=$('#gnav'),path=$('#gpath'),bub=$('#gbub'),lab=$('#glab'),tabs=[...bar.querySelectorAll('[data-k]')],icons=tabs.map(t=>t.querySelector('svg')),NM=['Beranda','Invoice','Kuitansi','Laporan','Pengaturan'],RD=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const H=76,CR=20,PAD=28,SP=[210,.62],NO=[42,34],ST=.03,DP=.012,RS=40,g=()=>window.gsap;
+let W=bar.clientWidth,xs=[],on=-1,drawn='';const s={c:0,v:0,target:0,open:1};
+function place(){W=bar.clientWidth;xs=tabs.map((_,i)=>PAD+((W-2*PAD)*(i+.5))/tabs.length);tabs.forEach((t,i)=>t.style.left=xs[i]+'px')}
+function outline(c,half,depth){half=Math.max(8,Math.min(half,c-CR,W-CR-c));const a=c-half,b=c+half,f=n=>n.toFixed(2);return`M0 ${CR}Q0 0 ${CR} 0L${f(a)} 0C${f(a+half*.42)} 0 ${f(c-half*.64)} ${f(depth)} ${f(c)} ${f(depth)}C${f(c+half*.64)} ${f(depth)} ${f(b-half*.42)} 0 ${f(b)} 0L${W-CR} 0Q${W} 0 ${W} ${CR}L${W} ${H-CR}Q${W} ${H} ${W-CR} ${H}L${CR} ${H}Q0 ${H} 0 ${H-CR}Z`}
+function draw(){const sp=RD?0:Math.abs(s.v),key=`${s.c.toFixed(2)} ${sp.toFixed(0)} ${s.open.toFixed(3)} ${W}`;if(key===drawn)return;drawn=key;path.setAttribute('d',outline(s.c,NO[0]+Math.min(26,sp*ST),NO[1]*s.open));const dip=Math.min(13,sp*DP),sq=Math.min(.2,sp*.00034);bub.style.transform=`translate(${s.c.toFixed(2)}px,${(dip+(1-s.open)*-50).toFixed(2)}px) scale(${(1+sq).toFixed(3)},${(1/(1+sq)).toFixed(3)})`;lab.style.transform=`translateX(${s.c.toFixed(2)}px)`}
+if(g())g().ticker.add((time,dt)=>{const t=Math.min(dt,50)/1000;if(RD){s.c=s.target;s.v=0}else{const k=SP[0],c=2*Math.sqrt(k)*SP[1],n=Math.max(1,Math.ceil(t/.004));for(let q=0;q<n;q++){const h=t/n;s.v+=((s.target-s.c)*k-s.v*c)*h;s.c+=s.v*h}}draw()});
+const MV=[el=>g().timeline().to(el,{scaleX:1.18,scaleY:.82,duration:.1,transformOrigin:'50% 100%'}).to(el,{y:-6,scaleX:.92,scaleY:1.1,duration:.16,ease:'power2.out'}).to(el,{y:0,scaleX:1,scaleY:1,duration:.4,ease:'bounce.out'}),
+el=>g().timeline().to(el,{rotation:-28,duration:.14,ease:'power2.out',transformOrigin:'45% 45%'}).to(el,{rotation:0,duration:.7,ease:'elastic.out(1,.35)'}),
+el=>g().timeline().to(el,{scale:1.3,duration:.12,ease:'power2.out',transformOrigin:'50% 60%'}).to(el,{scale:.92,duration:.12}).to(el,{scale:1.14,duration:.12}).to(el,{scale:1,duration:.4,ease:'elastic.out(1,.5)'}),
+el=>g().timeline().to(el,{y:3,rotation:6,duration:.14,ease:'power2.out',transformOrigin:'50% 100%'}).to(el,{y:-2,rotation:-4,duration:.16}).to(el,{y:0,rotation:0,duration:.5,ease:'elastic.out(1,.45)'}),
+el=>g().fromTo(el,{rotation:0},{rotation:180,duration:.6,ease:'back.out(2)',transformOrigin:'50% 50%'})];
+function choose(i,first){if(i===on&&!first)return;const old=on;on=i;s.target=xs[i];
+tabs.forEach((t,j)=>{t.classList.toggle('is-on',j===i);if(j===i)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+const nm=NM[i];
+if(first||RD||!g()||old<0){s.c=s.target;s.v=0;if(g())tabs.forEach((t,j)=>g().set(t,{y:j===i?-RS:0}));else tabs.forEach((t,j)=>t.style.transform=j===i?`translateY(${-RS}px)`:'');lab.textContent=nm;drawn='';draw()}
+else{g().to(tabs[old],{y:0,duration:.42,ease:'power3.inOut',overwrite:'auto'});const far=Math.abs(xs[i]-xs[old]);g().to(tabs[i],{y:-RS,duration:.55,ease:'back.out(2.2)',delay:Math.min(.32,.08+far/900),overwrite:'auto',onComplete:()=>MV[i%5](icons[i])});g().timeline().to(lab,{opacity:0,y:6,duration:.15,ease:'power2.in',overwrite:'auto'}).call(()=>{lab.textContent=nm}).to(lab,{opacity:1,y:0,duration:.35,ease:'power3.out'},'+=.12')}}
+function init(i){place();new ResizeObserver(()=>{place();s.target=xs[on<0?0:on];s.c=s.target;s.v=0;drawn='';draw()}).observe(bar);choose(i,true);draw();
+if(!RD&&g()){s.open=0;g().timeline().from(bar,{y:24,opacity:0,duration:.7,ease:'power3.out',clearProps:'transform,opacity'},0).to(s,{open:1,duration:.8,ease:'elastic.out(1,.55)'},.35).from(tabs.filter((_,j)=>j!==i),{y:14,opacity:0,duration:.5,ease:'back.out(2)',stagger:.05,clearProps:'opacity'},.3).from(lab,{opacity:0,duration:.4},.8).add(()=>MV[i%5](icons[i]),.9)}}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{const k=['all','inv','kui','rep','conf'][i];if(i<3){tab=k;go('list')}else go(k)}));
+const idx=()=>V=='conf'?4:V=='rep'?3:({all:0,inv:1,kui:2})[tab];
+return{sync(){const i=idx();if(on<0)init(i);else choose(i)}}})();
+function syncNav(){GN.sync()}
 if(tnr().length){RM='open';RMNEW=true}
 render();
 </script></body></html>
