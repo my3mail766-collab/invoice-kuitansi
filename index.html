@@ -79,6 +79,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .rmp .ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(#ff4a4a,#d01212);display:grid;place-items:center;color:#fff}.rmp .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rmp .n{background:#e01818;color:#fff}
 .rmp.pop{animation:pop .28s ease-out}@keyframes pop{0%{transform:translateX(-50%) scale(.82);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#202020;color:#f2f2f2;--row:min(72vw,50vh,380px)}
+#icenter{position:relative;width:var(--row)}.ilogo{display:block;width:100%;height:auto;overflow:visible}
+.ilogo .sq rect{fill:#f2f2f2;opacity:0}.ilogo .cell,.ilogo .wedge{fill:#f2f2f2}.ilogo .stroke{fill:none;stroke:#f2f2f2;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1}.ilogo .letters{opacity:0}
+.ilogo .r.cell,.ilogo .r.wedge{fill:#e01818}.ilogo .r.stroke{stroke:#e01818}
+.in,.idic,.ipro{position:absolute;font-family:"Courier Prime","Courier New",monospace;font-size:clamp(9px,calc(var(--row)*.03),11px);line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;font-variant-numeric:tabular-nums}
+.in{left:50%;bottom:100%;margin-bottom:.9em;opacity:0}.idic{left:50%;top:100%;margin-top:.9em;opacity:0}
+.ipro{left:0;right:0;top:100%;margin-top:2.4em;display:flex;flex-direction:column;align-items:center;gap:.75em}.ipro span{min-height:1em}
+.iflash{position:absolute;left:50%;top:50%;width:calc(var(--row)*8/144);height:calc(var(--row)*8/144);translate:-50% -50%;background:#f2f2f2;opacity:0}
+#iskip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;background:transparent;color:#f2f2f2a8;box-shadow:none;border:0;font-family:"Courier Prime","Courier New",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;font-weight:400}
+@media print{#intro{display:none!important}}
 .tabs{display:none}
 .tabs2{display:flex;gap:6px}.tabs2 button{flex:1;background:var(--card);color:var(--fg);border:1.5px solid var(--line);box-shadow:none}.tabs2 button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
 .top{display:flex;align-items:center;gap:10px;background:#fff;margin:-14px -14px 14px;padding:8px 14px;border-bottom:3px solid var(--pri)}.top img{height:36px}.top span{font-weight:700;color:#202020;font-size:.9rem}
@@ -99,7 +109,7 @@ button:active{transform:scale(.96);box-shadow:none}
 button.g,button.d{box-shadow:none;border:1.5px solid var(--line);background:var(--card)}button.g{color:var(--fg)}
 .act button{border-radius:14px}
 .nav{border-radius:20px 20px 0 0;box-shadow:0 -4px 18px #0003}.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:none;border-radius:0;font-weight:500;background:none}.nav button.on{font-weight:700}.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-</style></head><body><div id="app"></div><nav class="gn" id="gnav" aria-label="Menu"><svg class="gn__shape" aria-hidden="true"><path id="gpath"/></svg><span class="gn__bubble" id="gbub" aria-hidden="true"></span><span class="gn__label" id="glab" aria-hidden="true"></span><button class="gt" type="button" data-k="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sr">Beranda</span></button><button class="gt" type="button" data-k="inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span class="sr">Invoice</span></button><button class="gt" type="button" data-k="kui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="sr">Kuitansi</span></button><button class="gt" type="button" data-k="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="sr">Laporan</span></button><button class="gt" type="button" data-k="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="sr">Pengaturan</span></button></nav><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</style></head><body><div id="app"></div><nav class="gn" id="gnav" aria-label="Menu"><svg class="gn__shape" aria-hidden="true"><path id="gpath"/></svg><span class="gn__bubble" id="gbub" aria-hidden="true"></span><span class="gn__label" id="glab" aria-hidden="true"></span><button class="gt" type="button" data-k="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sr">Beranda</span></button><button class="gt" type="button" data-k="inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span class="sr">Invoice</span></button><button class="gt" type="button" data-k="kui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="sr">Kuitansi</span></button><button class="gt" type="button" data-k="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="sr">Laporan</span></button><button class="gt" type="button" data-k="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="sr">Pengaturan</span></button></nav><div id="intro" role="status" aria-live="polite"><div id="icenter"><div class="in" id="icount">0%</div><div class="iflash" id="iflash"></div><svg class="ilogo" id="ilogo" viewBox="0 0 144 40" aria-hidden="true"></svg><div class="idic" id="iload">Memuat aplikasi</div><div class="ipro"><span id="iloaded"></span><span id="iready"></span></div></div><button id="iskip" type="button">Ketuk untuk lewati</button></div><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
@@ -258,6 +268,7 @@ function conf(){return`<div class="bar"><h1>Pengaturan</h1><button onclick="save
 <div class="card"><b>Rekening</b>${cf('Bank','bank')}${cf('Nomor rekening','rek')}${cf('Atas nama','an')}${cf('Catatan pembayaran','payNote','a')}</div>
 <div class="card"><b>Stempel LUNAS</b><br>${S.stamp?`<img src="${S.stamp}" style="max-height:80px;margin:6px 0"><br>`:'<span class="mut">Belum ada gambar. Stempel bawaan (teks LUNAS) dipakai.</span><br>'}<input type="file" accept="image/*" onchange="stampUp(this)">${S.stamp?`<button class="d" style="margin-top:6px" onclick="S.stamp='';save();render()">Hapus stempel</button>`:''}<p class="mut">Pakai gambar PNG berlatar transparan agar hasilnya rapi.</p></div>
 <div class="card"><b>Penanda tangan &amp; nomor</b><div class="row">${cf('Cashier','cashier')}${cf('Admin','admin')}</div><div class="row">${cf('Urutan invoice berikutnya (INV)','nInv','type=number')}${cf('Urutan kuitansi berikutnya (KTNS)','nKui','type=number')}</div>${cf('Catatan kuitansi','att','a')}</div>
+<div class="card"><b>Intro</b><label style="display:flex;gap:8px;align-items:center;color:var(--fg);font-size:1rem;margin-top:6px"><input type="checkbox" style="width:auto" ${S.noIntro?'':'checked'} onchange="S.noIntro=!this.checked;save()"> Tampilkan intro saat aplikasi dibuka</label><button class="g" style="margin-top:8px" onclick="INTRO&&INTRO.play(()=>{})">Lihat intro</button></div>
 <div class="card about"><b>Tentang aplikasi</b><p style="margin:6px 0 2px"><b>${APP.name}</b> &middot; ${APP.sub} &middot; Ver ${APP.ver}</p><span class="mut">Aplikasi invoice dan kuitansi yang bisa dipasang di HP dan berjalan tanpa internet.</span>
 <p style="margin:10px 0 2px"><b>Keunggulan</b></p><ul class="mut" style="margin:0;padding-left:18px"><li>Nomor dan terbilang otomatis</li><li>PDF rapi dengan kop, logo, dan stempel LUNAS sendiri</li><li>Tenor pelunasan dengan pengingat mundur</li><li>Laporan mingguan, bulanan, tahunan (PDF dan Excel)</li><li>Data tersimpan di perangkat, ada cadangan dan pemulihan</li></ul>
 <p style="margin:10px 0 2px"><b>Baru di Ver ${APP.ver}</b></p><ul class="mut" style="margin:0;padding-left:18px"><li>Stempel LUNAS dari gambar unggahan</li><li>Tandai lunas dengan tanggal pelunasan atau tenor</li><li>Label Tenor di daftar invoice</li><li>Pengingat tenor yang bisa diminimalkan dengan animasi</li></ul></div>
@@ -291,6 +302,47 @@ tabs.forEach((t,i)=>t.addEventListener('click',()=>{const k=['all','inv','kui','
 const idx=()=>V=='conf'?4:V=='rep'?3:({all:0,inv:1,kui:2})[tab];
 return{sync(){const i=idx();if(on<0)init(i);else choose(i)}}})();
 function syncNav(){GN.sync()}
-if(tnr().length){RM='open';RMNEW=true}
-render();
+const INTRO=(()=>{const ov=$('#intro');if(!ov)return null;
+const LOAD=2.1,WAIT=.35,FL=3,FS=3,FAINT=.2,SLIDE=.5,BUILD=.9,SC=.9,NS='http://www.w3.org/2000/svg',OUT='cubic-bezier(0.2, 0, 0, 1)',PITCH=52,W=144;
+const center=$('#icenter'),logo=$('#ilogo'),count=$('#icount'),load=$('#iload'),flash=$('#iflash'),loaded=$('#iloaded'),ready=$('#iready');
+const LT=[{parts:[{cell:[0,2],grow:'scaleY',from:1,to:5,origin:'50% 50%'},{cell:[4,2],grow:'scaleY',from:1,to:5,origin:'50% 50%'},{path:'M0.5 0.5L2.5 3L4.5 0.5',late:1}]},
+{red:1,parts:[{cell:[0,2],grow:'scaleY',from:1,to:5,origin:'50% 50%'},{cell:[2,2],grow:null},{cell:[4,2],grow:'scaleY',from:1,to:3,origin:'50% 0%'},{path:'M0.5 0.5L5 0.5',late:1},{path:'M0.5 4.5L5 4.5',late:1},{path:'M3 2.5L4 2.5',late:1}]},
+{parts:[{cell:[0,2],grow:'scaleY',from:1,to:5,origin:'50% 50%'},{cell:[4,2],grow:null},{path:'M0.5 0.5L4.5 0.5L4.5 2.5L0.5 2.5',late:1},{path:'M2.5 2.5L5 5',late:1}]}];
+const SQ=[];LT.forEach((l,i)=>l.parts.forEach(p=>{if(p.cell&&p.cell[1]==2)SQ.push({target:i*PITCH+p.cell[0]*8})}));SQ.sort((a,b)=>a.target-b.target);
+const STEP=(W-8)/(SQ.length-1);SQ.forEach((q,i)=>{q.x=i*STEP;q.dx=q.target-q.x;q.center=Math.abs(q.dx)<.01});
+const el=(n,a,par)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e};
+const defs=el('defs',{},logo),clip=el('clipPath',{id:'icl'},defs);el('rect',{x:0,y:0,width:5,height:5},clip);
+const sqs=SQ.map(q=>{const g=el('g',{class:'sq'},logo),r=el('rect',{x:q.x,y:16,width:8,height:8},g);return{g,r,...q}});
+const letters=el('g',{class:'letters'},logo),parts=[];
+LT.forEach((l,i)=>{const g=el('g',{transform:`translate(${i*PITCH} 0) scale(8)`,'clip-path':'url(#icl)'},letters),rc=l.red?' r':'';
+l.parts.forEach(p=>{let n;if(p.cell)n=el('rect',{class:'cell'+rc,x:p.cell[0],y:p.cell[1],width:1,height:1},g);else n=el('path',{class:'stroke'+rc,d:p.path,pathLength:1},g);parts.push({n,p})})});
+const setStart=()=>parts.forEach(({n,p})=>{if(p.cell&&p.grow)gsap.set(n,{[p.grow]:p.from,transformOrigin:p.origin});else if(p.path)gsap.set(n,{strokeDashoffset:1})});
+const setBuilt=()=>parts.forEach(({n,p})=>{if(p.cell&&p.grow)gsap.set(n,{[p.grow]:p.to,transformOrigin:p.origin});else if(p.path)gsap.set(n,{strokeDashoffset:0})});
+const build=(tl,at,d)=>parts.forEach(({n,p})=>{const t=at+(p.late?.067:0);if(p.cell&&p.grow)tl.to(n,{[p.grow]:p.to,duration:d,ease:OUT},t);else if(p.path)tl.to(n,{strokeDashoffset:0,duration:d,ease:OUT},t)});
+const scr=(e,text,dur)=>{const o={p:0},ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ';return gsap.to(o,{p:1,duration:dur,ease:'none',onUpdate(){const n=Math.floor(o.p*text.length);e.textContent=text.slice(0,n)+[...text.slice(n)].map(c=>c==' '?' ':ch[Math.random()*26|0]).join('')}})};
+const STOPS=[{p:34,d:.2,e:'power2.out'},{p:41,d:.13,e:'power1.inOut'},{p:72,d:.27,e:'power2.inOut'},{p:93,d:.22,e:'power3.out'},{p:96,d:.1,e:'none'},{p:100,d:.08,e:'power2.in'}];
+let tl=null,fin=null,over=false;
+function finish(quick){if(over)return;over=true;if(tl)tl.kill();if(fin)fin();gsap.to(ov,{autoAlpha:0,duration:quick?.3:.5,onComplete:()=>{ov.style.display='none'}})}
+function reset(){if(tl)tl.kill();over=false;ov.style.display='grid';gsap.set(ov,{autoAlpha:1});gsap.set(center,{autoAlpha:1,scale:1});gsap.set(count,{left:'50%',xPercent:-50,autoAlpha:0});gsap.set(load,{left:'50%',xPercent:-50,autoAlpha:0});gsap.set(flash,{autoAlpha:0,scale:FS});sqs.forEach(q=>{gsap.set(q.g,{x:0});gsap.set(q.r,{autoAlpha:0})});gsap.set(letters,{autoAlpha:0});setStart();loaded.textContent='';ready.textContent='';count.textContent='0%'}
+function play(cb){if(!window.gsap){ov.style.display='none';cb&&cb();return}
+let called=false;fin=()=>{if(!called){called=true;cb&&cb()}};reset();tl=gsap.timeline();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){setBuilt();gsap.set(letters,{autoAlpha:1});loaded.textContent='100% Siap';ready.textContent='Siap digunakan';gsap.set(center,{autoAlpha:0});tl.to(center,{autoAlpha:1,duration:.6},.1).call(fin,null,1.6).to(ov,{autoAlpha:0,duration:.6},1.7).set(ov,{display:'none'},2.4);return}
+tl.to(flash,{scale:1,duration:.2,ease:'power2.out'},0);
+for(let i=0;i<FL;i++){tl.to(flash,{autoAlpha:1,duration:.05},i*.1);if(i<FL-1)tl.to(flash,{autoAlpha:0,duration:.05},i*.1+.05)}
+let t0=Math.max(.2,FL*.1);
+const pairs=[[sqs[0],sqs[6]],[sqs[1],sqs[5]],[sqs[2],sqs[4]],[sqs[3]]],so=(pairs.length-1)*.033+.15;
+tl.to(count,{left:'102%',xPercent:-100,duration:so,ease:'power2.out'},t0).to(count,{autoAlpha:.4,duration:.9},t0).to(load,{left:'0%',xPercent:0,duration:so,ease:'power2.out'},t0).to(load,{autoAlpha:.4,duration:.9},t0);
+pairs.forEach((pr,i)=>tl.to(pr.map(q=>q.r),{autoAlpha:FAINT,duration:.15,ease:'power2.out'},t0+i*.033));t0+=so+.1;
+const prog={p:0};let lit=0;const onP=()=>{const p=Math.round(prog.p);count.textContent=p+'%';gsap.set([count,load],{opacity:.4+p/100*.6});const want=Math.min(pairs.length,Math.floor(p/(100/pairs.length)+1e-6));while(lit<want){gsap.to(pairs[lit].map(q=>q.r),{autoAlpha:1,duration:.3,ease:'power2.out'});lit++}};
+STOPS.forEach(s=>{tl.to(prog,{p:s.p,duration:s.d*LOAD,ease:s.e,onUpdate:onP},t0);t0+=s.d*LOAD});
+t0+=WAIT;tl.to([count,load],{autoAlpha:0,duration:.4,ease:'power2.out'},t0);
+sqs.forEach(q=>{if(q.center)return;const o=Math.sign(q.dx)*.6;tl.to(q.g,{x:q.dx+o,duration:SLIDE,ease:OUT},t0).to(q.g,{x:q.dx,duration:.22,ease:'power2.inOut'},t0+SLIDE)});t0+=SLIDE+.22;
+tl.set(letters,{autoAlpha:1},t0).set([flash,...sqs.map(q=>q.r)],{autoAlpha:0},t0+.02);build(tl,t0,BUILD);
+tl.add(scr(loaded,'100% Siap',SC),t0).add(scr(ready,'Siap digunakan',SC),t0+.1);
+t0+=BUILD+.067+.7;tl.call(fin,null,t0).to(center,{scale:1.1,autoAlpha:0,duration:.55,ease:'power2.in'},t0).to(ov,{autoAlpha:0,duration:.55},t0).set(ov,{display:'none'},t0+.6).call(()=>{over=true},null,t0+.6)}
+ov.addEventListener('click',()=>finish(true));
+return{play}})();
+let appStarted=false;
+function startApp(){if(appStarted)return;appStarted=true;if(tnr().length){RM='open';RMNEW=true}render()}
+if(S.noIntro||!INTRO)startApp();else INTRO.play(startApp);
 </script></body></html>
